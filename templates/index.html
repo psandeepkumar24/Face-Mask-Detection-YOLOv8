@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Face Mask Detection Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+
+<body>
+
+<h1>Face Mask Detection Dashboard</h1>
+
+<div class="container">
+
+<div class="card">
+<h3>With Mask</h3>
+<p id="with_mask">0</p>
+</div>
+
+<div class="card">
+<h3>Without Mask</h3>
+<p id="without_mask">0</p>
+</div>
+
+<div class="card">
+<h3>Incorrect Mask</h3>
+<p id="incorrect_mask">0</p>
+</div>
+
+<!--<div class="card">-->
+<!--<h3>FPS</h3>-->
+<!--<p id="fps">0</p>-->
+<!--</div>-->
+
+</div>
+
+<div class="video">
+<img src="{{ url_for('video') }}" width="720">
+</div>
+
+
+<script>
+
+function updateStats(){
+
+fetch('/stats')
+.then(response => response.json())
+.then(data => {
+
+document.getElementById("with_mask").innerText = data.with_mask
+document.getElementById("without_mask").innerText = data.without_mask
+document.getElementById("incorrect_mask").innerText = data.incorrect_mask
+// document.getElementById("fps").innerText = data.fps
+
+})
+
+}
+
+setInterval(updateStats,1000)
+
+</script>
+
+</body>
+</html>
